@@ -15,6 +15,12 @@ export function test() {
 
 export { bimbofy }
 
+export function iqToBimbofactor(iq) {
+   let parsedIq = Number(iq)
+   if (!Number.isFinite(parsedIq)) parsedIq = 140
+   return Math.max(0, Math.min(1, (140 - parsedIq) / 100))
+}
+
 export function word_complexity(word) {
    let nr_of_words = common_words.size
 

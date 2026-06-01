@@ -161,7 +161,7 @@ function nlpProcessing(inputText, bf) {
 
         // Country girl speech: giving -> givin'
         doc.not('#Verb$').match('#Verb').match('_ing').forEach((match) => {
-            if (Math.random() < 1) {
+            if (Math.random() < bf) {
                 let w = match.data()[0].normal
                 match.replaceWith(w.replace('ing', 'in\''))
                 //console.log(match.data()[0]);

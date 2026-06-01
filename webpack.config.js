@@ -1,10 +1,24 @@
 const path = require('path');
+const webpack = require('webpack');
+const packageJson = require('./package.json');
+
+const userscriptBanner = `// ==UserScript==
+// @name         Mispell Anywhere
+// @namespace    https://github.com/Gardamuse/mispell
+// @version      ${packageJson.version}
+// @description  Apply mispell bimbofication to page text and inputs on any site.
+// @match        *://*/*
+// @run-at       document-idle
+// @grant        none
+// ==/UserScript==
+`;
 
 const serverConfig = {
    entry: './src/main.js',
    output: {
       path: path.resolve(__dirname, 'dist'),
       filename: 'mispell.node.js',
+      hashFunction: 'sha256',
       library: {
          name: 'mispell',
          type: 'commonjs2',
@@ -25,6 +39,7 @@ const clientConfig = {
    output: {
       path: path.resolve(__dirname, 'dist'),
       filename: 'mispell.js',
+      hashFunction: 'sha256',
       library: {
          name: 'mispell',
          type: 'var',
@@ -39,4 +54,31 @@ const clientConfig = {
    }
 };
 
-module.exports = [serverConfig, clientConfig]
+const userscriptConfig = {
+   entry: './src/userscript.js',
+   output: {
+      path: path.resolve(__dirname, 'dist'),
+      filename: 'mispell.user.js',
+      hashFunction: 'sha256',
+   },
+   performance: {
+      maxEntrypointSize: 4000000,
+      maxAssetSize: 4000000
+   },
+   mode: 'production',
+   devtool: false,
+   optimization: {
+      minimize: false,
+   },
+   plugins: [
+      new webpack.BannerPlugin({
+         banner: userscriptBanner,
+         raw: true,
+         entryOnly: true,
+      }),
+   ],
+   module: {
+   }
+};
+
+module.exports = [serverConfig, clientConfig, userscriptConfig]
